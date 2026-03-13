@@ -1,0 +1,14 @@
+{
+  "name": "pi-permission-gate",
+  "version": "1.0.0",
+  "description": "Permission gate extension for Pi with three-choice dialogs, session cache, cwd-scoped access, and destructive command detection",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sam0sva1/pi-permission-gate.git"
+  },
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}

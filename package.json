@@ -1,7 +1,8 @@
 {
   "name": "pi-permission-gate",
-  "version": "1.0.0",
-  "description": "Permission gate extension for Pi with three-choice dialogs, session cache, cwd-scoped access, and destructive command detection",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Workspace-first, ask-based permission gate for Pi — trusted roots, per-file mutation grants, subtree browse grants, bash risk classification, session audit trail",
   "keywords": ["pi-package"],
   "license": "MIT",
   "repository": {
@@ -10,5 +11,9 @@
   },
   "pi": {
     "extensions": ["./extensions"]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*"
   }
 }

@@ -1,0 +1,74 @@
+// =============================================================================
+// Permission Gate - configuration
+// =============================================================================
+//
+// Model summary:
+// - trustedRoots are resolved relative to the current session cwd
+// - workspace-derived policy snapshots are recomputed when cwd changes
+// - read/ls/find/grep inside trusted roots are allowed silently
+// - access outside trusted roots is asked per target
+// - browse grants are subtree-scoped to a canonical directory root
+// - edit/write are asked per file; session grants are file-scoped
+// - sensitive paths always ask once and are never cached
+// - meta-tools in alwaysAskTools always ask once and are never cached
+// - bash uses a small allowlist; risky commands ask once only
+//
+// Legacy notes:
+// - old permissions 'cwd' and 'deny' are migrated to the new ask-based model
+// - tools.* below is only a fallback for custom/other tools
+//   path tools use the root-based policy and meta-tools use alwaysAskTools
+// =============================================================================
+{
+  "trustedRoots": [
+    "."
+  ],
+
+  "sensitivePaths": [
+    ".env",
+    ".git/",
+    "~/.pi/agent/auth.json",
+    "~/.pi/agent/sessions/"
+  ],
+
+  "alwaysAskTools": [
+    "mcp",
+    "subagent",
+    "subagent_status",
+    "team_create",
+    "spawn_teammate",
+    "spawn_lead_window",
+    "send_message",
+    "broadcast_message",
+    "read_inbox",
+    "task_create",
+    "task_submit_plan",
+    "task_evaluate_plan",
+    "task_list",
+    "task_update",
+    "team_shutdown",
+    "task_read",
+    "check_teammate",
+    "process_shutdown_approved"
+  ],
+
+  "tools": {
+    // Fallback permissions for non-path, non-bash, non-meta custom tools.
+    // Example:
+    // "my_custom_tool": "allow"
+  },
+
+  "bash": {
+    // Initial safe allowlist.
+    "pwd": "allow",
+    "git status": "allow",
+    "git diff *": "allow",
+    "git log *": "allow",
+    "git branch": "allow",
+    "git branch --list *": "allow",
+    "git remote -v": "allow",
+
+    // Optional non-risky ask rules. Matching "ask" becomes ask-session.
+    // Risky syntax/families (npm, curl, pipes, redirects, sudo, etc.) still ask once only.
+    "git *": "ask"
+  }
+}
